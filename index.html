@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ============ barra superior ============ */
 .top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2.6vh,26px) clamp(16px,3vw,44px);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);opacity:0;transition:opacity 1.2s ease .6s}
-.in .top{opacity:1}
+.top{pointer-events:none}.in .top{opacity:1;pointer-events:auto}
 .brand{display:flex;align-items:baseline;gap:6px;color:var(--ink);letter-spacing:.18em}
 .brand b{font:400 22px/1 var(--script);letter-spacing:0;color:var(--lav)}
 .tr{display:flex;align-items:center;gap:18px}
@@ -174,9 +174,54 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .btn.pri:hover{box-shadow:0 0 24px #b896ff88}
 .btn:disabled{opacity:.5;pointer-events:none}
 
+/* admin */
+.tsep{color:var(--pur2);letter-spacing:0}
+.admbtn{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);transition:color .2s}
+.admbtn:hover{color:var(--lav)}
+.admbox{position:relative;width:min(640px,94vw);max-height:90vh;display:flex;flex-direction:column;padding:24px 26px 22px;background:linear-gradient(180deg,#1a0b2ef7,#0b0612fb);border:1px solid #b896ff44;box-shadow:0 30px 90px #000e;transform:translateY(14px);transition:transform .4s}
+.modal.on .admbox{transform:none}
+.admhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.admhd h2{margin:0;font:400 clamp(28px,3vw,36px)/1 var(--script);color:var(--lav2)}
+.admhr{display:flex;align-items:center;gap:10px}
+.admx{width:34px;height:34px;border:1px solid #ffffff22;color:var(--mut);font-size:13px}.admx:hover{border-color:var(--lav);color:var(--ink)}
+.btn.sm{padding:9px 14px;font-size:9.5px;letter-spacing:.24em}
+.admbox .lead{margin:4px 0 14px;font:400 14px/1.5 var(--ui);color:var(--mut)}
+.admbox .actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.admpanel{display:flex;flex-direction:column;min-height:0;flex:1}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #ffffff18;margin:8px 0 12px}
+.tabs button{padding:10px 14px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--lav)}
+.tabs b{font-weight:400;color:var(--lav)}
+.tabp{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#5b2a86 transparent}
+#tabBio textarea{height:min(260px,40vh);font:300 15px/1.6 var(--ui)}
+.admlist{display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.arow{padding:14px 16px;border:1px solid #ffffff14;background:#ffffff06}
+.arow.priv{border-color:#b896ff55;background:#b896ff0d}
+.arow .ah{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arow .an{font:400 15px var(--ui);color:var(--lav2)}
+.arow .ad{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.arow .ap{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#1a0b2e;background:var(--lav);padding:3px 7px}
+.arow .am{margin:8px 0 0;font:400 14px/1.55 var(--ui);color:var(--ink);word-wrap:break-word;white-space:pre-line}
+.arow .ab{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.arow .ab .sp{flex:1}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);cursor:pointer;user-select:none}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg i{position:relative;width:34px;height:18px;border-radius:9px;background:#ffffff1c;transition:background .2s}
+.tg i:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#cfc6e0;transition:transform .2s}
+.tg input:checked+i{background:var(--pur2)}.tg input:checked+i:after{transform:translateX(16px);background:#fff}
+.tg input:focus-visible+i{outline:1px solid var(--lav);outline-offset:2px}
+.arow .ed{display:grid;gap:8px;margin-top:10px}
+.arow .ed input,.arow .ed textarea{width:100%;padding:9px 11px;background:#ffffff08;border:1px solid #ffffff1c;color:var(--ink);font:400 14px/1.45 var(--ui);resize:vertical}
+.arow .ed textarea{min-height:70px}
+.btn.dng{border-color:#ff9bb555;color:#ffc2d2}.btn.dng:hover{border-color:#ff9bb5}
+.admempty{padding:30px 10px;text-align:center;color:var(--mut);font-size:14px}
+.tip .tm.priv{color:var(--lav2);letter-spacing:.02em}
+#bioTxt{white-space:pre-line}
+.bio2 p{max-height:calc(100vh - var(--bh) - max(190px,26vh) - 120px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5b2a86 transparent}
+@media(max-width:760px){.admbox{padding:18px 16px}.tsep,.admbtn{font-size:9.5px;letter-spacing:.22em}.tr{gap:10px}.bio2 p{max-height:46vh}}
 /* chave caindo */
 .key{position:fixed;z-index:31;width:22px;height:46px;pointer-events:none}
-.toast{position:fixed;left:50%;bottom:calc(var(--bh) + 120px);z-index:32;transform:translateX(-50%) translateY(10px);padding:12px 22px;background:#140a20ee;border:1px solid #b896ff55;font:400 15px var(--ui);color:var(--ink);opacity:0;transition:all .5s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(var(--bh) + 120px);z-index:45;transform:translateX(-50%) translateY(10px);padding:12px 22px;background:#140a20ee;border:1px solid #b896ff55;font:400 15px var(--ui);color:var(--ink);opacity:0;transition:all .5s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
 /* ============ player e rodapé ============ */
@@ -236,6 +281,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="tr">
     <div class="pres" id="pres" data-state="loading"><i></i><span id="presL">…</span></div>
     <button class="snd" id="snd" type="button" aria-label="Ligar ou desligar a música"><span id="sndL">som off</span><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></button>
+    <span class="tsep" aria-hidden="true">|</span>
+    <button class="admbtn" id="admbtn" type="button">Admin</button>
   </div>
 </header>
 
@@ -248,7 +295,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <div><button class="enter" id="enter" type="button">Entrar</button></div>
 </section>
 
-<aside class="bio2" aria-label="Sobre mim"><p>Nasci na França, mas foi no Brasil que encontrei uma parte do meu coração que nem sabia que existia. Sou apaixonada pela energia, pelo calor humano, pelos sorrisos sinceros. Acredito que a vida fica mais bonita quando é vivida com gentileza, respeito e muito amor. Meu coração sempre terá espaço para novos lugares, novas histórias e pessoas que fazem a diferença. <span class="flags" aria-label="França, amor, Brasil"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg><svg viewBox="0 0 24 22" class="fh"><path d="M12 21C2 14 0 8 3.5 4.2 6.3 1.2 10 2.5 12 5.6 14 2.5 17.7 1.2 20.5 4.2 24 8 22 14 12 21z" fill="#e0245e"/></svg><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.4 10 15 17.6 2.6 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.3-.6 8.9 1" stroke="#fff" stroke-width="1" fill="none"/></svg></span></p></aside>
+<aside class="bio2" aria-label="Sobre mim"><p><span id="bioTxt">Nasci na França, mas foi no Brasil que encontrei uma parte do meu coração que nem sabia que existia. Sou apaixonada pela energia, pelo calor humano, pelos sorrisos sinceros. Acredito que a vida fica mais bonita quando é vivida com gentileza, respeito e muito amor. Meu coração sempre terá espaço para novos lugares, novas histórias e pessoas que fazem a diferença.</span> <span class="flags" aria-label="França, amor, Brasil"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg><svg viewBox="0 0 24 22" class="fh"><path d="M12 21C2 14 0 8 3.5 4.2 6.3 1.2 10 2.5 12 5.6 14 2.5 17.7 1.2 20.5 4.2 24 8 22 14 12 21z" fill="#e0245e"/></svg><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.4 10 15 17.6 2.6 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.3-.6 8.9 1" stroke="#fff" stroke-width="1" fill="none"/></svg></span></p></aside>
 <button class="biobtn" id="biobtn" type="button" aria-expanded="false">♥ sobre mim</button>
 <div class="hintline">deixe um cadeado com uma frase para mim!</div>
 <button class="addbtn" id="add" type="button"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M5 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#d9c6ff" stroke-width="2"/><path d="M11 29C1 22 1 14 5.5 13.5c2.4-.3 4.3 1.2 5.5 3 1.2-1.8 3.1-3.3 5.5-3C21 14 21 22 11 29z" fill="#b896ff"/></svg>Deixar um cadeado</button>
@@ -279,6 +326,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </form>
 </div>
 
+<div class="modal" id="adm" role="dialog" aria-modal="true" aria-labelledby="admT">
+  <div class="admbox">
+    <div class="admhd"><h2 id="admT">Área da Lady</h2><div class="admhr"><button class="btn sm" type="button" id="admOut" hidden>Sair</button><button class="admx" type="button" id="admClose" aria-label="Fechar">✕</button></div></div>
+    <form class="admlogin" id="admLogin" autocomplete="off">
+      <p class="lead">Digite sua senha para cuidar dos recados e da sua frase.</p>
+      <div class="fld"><label for="admPw">Senha</label><input id="admPw" type="password" inputmode="numeric" autocomplete="current-password" required></div>
+      <div class="actions"><span class="err" id="admErr" role="alert"></span><button class="btn pri" type="submit" id="admGo">Entrar</button></div>
+    </form>
+    <div class="admpanel" id="admPanel" hidden>
+      <div class="tabs" role="tablist"><button type="button" role="tab" class="on" data-t="rec" aria-selected="true">Recados <b id="admN">0</b></button><button type="button" role="tab" data-t="bio" aria-selected="false">Frase</button></div>
+      <div class="tabp" id="tabRec"><div class="admlist" id="admList"></div></div>
+      <div class="tabp" id="tabBio" hidden>
+        <div class="fld"><label for="bioEd">Sua frase (aparece em “Sobre mim”)</label><textarea id="bioEd" maxlength="900"></textarea><div class="cc"><span id="bioCc">0</span>/900</div></div>
+        <div class="actions"><span class="err" id="bioErr" role="alert"></span><button class="btn" type="button" id="bioReset">Voltar ao texto original</button><button class="btn pri" type="button" id="bioSave">Salvar frase</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
@@ -1822,7 +1887,7 @@ function makeLockEl(L, isGhost) {
   b.style.setProperty('--r', (((L.id || 7) * 37) % 24 - 12) + 'deg');
   b.style.setProperty('--w', lockSize() + 'px');
   b.innerHTML = `<svg viewBox="-20 -18 40 56">${lockSVG(L.color, L.shape, isGhost ? '' : initials(L.name))}</svg>`;
-  if (!isGhost) { b.setAttribute('aria-label', `Cadeado de ${L.name}: ${L.msg}`); b._lock = L; }
+  if (!isGhost) { b.setAttribute('aria-label', L.private || L.msg == null ? `Cadeado de ${L.name}: mensagem privada` : `Cadeado de ${L.name}: ${L.msg}`); b._lock = L; }
   return b;
 }
 function placeAll() { const w = lockSize() + 'px'; locksEl.querySelectorAll('.lk').forEach(e => e.style.setProperty('--w', w)); }
@@ -1837,7 +1902,7 @@ function render() {
 const tip = $('#tip');
 function showTip(el) {
   const L = el._lock; if (!L) return;
-  $('#tipN').textContent = esc(L.name); $('#tipM').textContent = '“' + esc(L.msg) + '”'; $('#tipD').textContent = when(L.created_at);
+  $('#tipN').textContent = esc(L.name); const tm = $('#tipM'); tm.classList.toggle('priv', !!L.private || L.msg == null); tm.textContent = (L.private || L.msg == null) ? '🔒 Mensagem privada — só a Lady pode ler' : '“' + esc(L.msg) + '”'; $('#tipD').textContent = when(L.created_at);
   const r = el.getBoundingClientRect(); tip.classList.add('on');
   const tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = Math.max(10, Math.min(innerWidth - tw - 10, r.left + r.width / 2 - tw / 2)) + 'px';
@@ -1881,7 +1946,7 @@ const store = {
     return lock;
   }
 };
-async function refresh() { try { const l = await store.list(); if (JSON.stringify(l.map(x => x.id)) !== JSON.stringify(LOCKS.map(x => x.id))) { LOCKS = l; render(); } } catch (e) {} }
+async function refresh() { try { const l = await store.list(); if (JSON.stringify(l) !== JSON.stringify(LOCKS)) { LOCKS = l; render(); } } catch (e) {} }
 render(); refresh();
 if (store.remote) setInterval(() => { if (!document.hidden) refresh(); }, 25000);
 
@@ -1969,6 +2034,103 @@ function click() {
   [0, .09].forEach((o, i) => { const os = ctx.createOscillator(), g = ctx.createGain(); os.type = 'square'; os.frequency.setValueAtTime(i ? 1800 : 1200, t + o); g.gain.setValueAtTime(.08, t + o); g.gain.exponentialRampToValueAtTime(.0001, t + o + .05); os.connect(g); g.connect(ctx.destination); os.start(t + o); os.stop(t + o + .06); });
 }
 let toastT; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3800); }
+
+
+/* =====================================================
+   ADMIN (a senha é conferida só no servidor)
+   ===================================================== */
+const API = API_URL.replace(/\/$/, '');
+const BIO_DEFAULT = $('#bioTxt').textContent;
+async function loadBio() { if (!API) return; try { const r = await fetch(API + '/api/config', { cache: 'no-store' }); const d = await r.json(); if (d.bio) $('#bioTxt').textContent = d.bio; } catch (e) {} }
+loadBio();
+const adm = $('#adm'), admList = $('#admList');
+let admTok = ''; try { admTok = sessionStorage.getItem('lm_adm') || ''; } catch (e) {}
+let admLocks = [];
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { 'Content-Type': 'application/json', ...(admTok ? { Authorization: 'Bearer ' + admTok } : {}), ...(opt.headers || {}) } });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== '/api/admin/login') { admLogout(); throw new Error(d.error || 'Sessão expirada. Entre de novo.'); }
+  if (!r.ok) throw new Error(d.error || 'Algo deu errado. Tente de novo.');
+  return d;
+}
+function admView(logged) {
+  $('#admLogin').hidden = logged; $('#admPanel').hidden = !logged; $('#admOut').hidden = !logged;
+  if (logged) { admLoad(); $('#bioEd').value = $('#bioTxt').textContent; $('#bioCc').textContent = $('#bioEd').value.length; }
+  else setTimeout(() => $('#admPw').focus(), 150);
+}
+function admLogout() { admTok = ''; try { sessionStorage.removeItem('lm_adm'); } catch (e) {} admView(false); }
+$('#admbtn').onclick = () => {
+  if (!API) { toast('O painel precisa do servidor ligado.'); return; }
+  adm.classList.add('on'); $('#admErr').textContent = ''; admView(!!admTok);
+};
+$('#admClose').onclick = () => adm.classList.remove('on');
+adm.addEventListener('click', e => { if (e.target === adm) adm.classList.remove('on'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') adm.classList.remove('on'); });
+$('#admOut').onclick = admLogout;
+$('#admLogin').addEventListener('submit', async e => {
+  e.preventDefault(); const go = $('#admGo'); go.disabled = true; $('#admErr').textContent = '';
+  try { const d = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#admPw').value }) }); admTok = d.token; try { sessionStorage.setItem('lm_adm', admTok); } catch (e) {} $('#admPw').value = ''; admView(true); }
+  catch (ex) { $('#admErr').textContent = ex.message; }
+  finally { go.disabled = false; }
+});
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  $('#tabRec').hidden = b.dataset.t !== 'rec'; $('#tabBio').hidden = b.dataset.t !== 'bio';
+});
+async function admLoad() {
+  admList.innerHTML = '<div class="admempty">Carregando recados…</div>';
+  try { const d = await api('/api/admin/locks'); admLocks = d.locks || []; admRender(); }
+  catch (ex) { admList.innerHTML = ''; const e = document.createElement('div'); e.className = 'admempty'; e.textContent = ex.message; admList.appendChild(e); }
+}
+const fmtDate = d => { try { return new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+function admRender() {
+  $('#admN').textContent = admLocks.length; admList.innerHTML = '';
+  if (!admLocks.length) { admList.appendChild(mk('div', 'admempty', 'Nenhum recado ainda.')); return; }
+  for (const L of admLocks) admList.appendChild(admRow(L));
+}
+function admRow(L) {
+  const row = mk('div', 'arow' + (L.private ? ' priv' : ''));
+  const h = mk('div', 'ah'); h.append(mk('span', 'an', L.name), mk('span', 'ad', fmtDate(L.created_at))); if (L.private) h.append(mk('span', 'ap', '🔒 privado'));
+  const m = mk('p', 'am', L.msg);
+  const bar = mk('div', 'ab');
+  const tg = mk('label', 'tg'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!L.private; tg.append(cb, mk('i'), document.createTextNode('Privado'));
+  cb.onchange = async () => { cb.disabled = true; try { await saveLock(L, { name: L.name, msg: L.msg, private: cb.checked }); toast(cb.checked ? 'Recado privado: só você lê.' : 'Recado público de novo.'); } catch (ex) { cb.checked = !cb.checked; toast(ex.message); } cb.disabled = false; };
+  const be = mk('button', 'btn sm', 'Editar'); be.type = 'button';
+  const bd = mk('button', 'btn sm dng', 'Apagar'); bd.type = 'button';
+  bar.append(tg, mk('span', 'sp'), be, bd);
+  row.append(h, m, bar);
+  be.onclick = () => {
+    const ed = mk('div', 'ed'); const ni = document.createElement('input'); ni.maxLength = 24; ni.value = L.name; ni.setAttribute('aria-label', 'Nome');
+    const mi = document.createElement('textarea'); mi.maxLength = 140; mi.value = L.msg; mi.setAttribute('aria-label', 'Recado');
+    const eb = mk('div', 'ab'); const bc = mk('button', 'btn sm', 'Cancelar'); bc.type = 'button'; const bs = mk('button', 'btn sm pri', 'Salvar'); bs.type = 'button';
+    eb.append(mk('span', 'sp'), bc, bs); ed.append(ni, mi, eb);
+    m.hidden = true; bar.hidden = true; row.append(ed); ni.focus();
+    bc.onclick = () => { ed.remove(); m.hidden = false; bar.hidden = false; };
+    bs.onclick = async () => { bs.disabled = true; try { await saveLock(L, { name: ni.value, msg: mi.value, private: !!L.private }); toast('Recado atualizado.'); } catch (ex) { toast(ex.message); bs.disabled = false; } };
+  };
+  bd.onclick = () => {
+    bar.hidden = true;
+    const cf = mk('div', 'ab'); const q = mk('span', 'sp', 'Apagar este recado para sempre?'); q.style.cssText = 'font-size:13px;color:#ffc2d2';
+    const no = mk('button', 'btn sm', 'Não'); no.type = 'button'; const yes = mk('button', 'btn sm dng', 'Sim, apagar'); yes.type = 'button';
+    cf.append(q, no, yes); row.append(cf);
+    no.onclick = () => { cf.remove(); bar.hidden = false; };
+    yes.onclick = async () => { yes.disabled = true; try { await api('/api/admin/locks/' + L.id, { method: 'DELETE' }); admLocks = admLocks.filter(x => x.id !== L.id); admRender(); refresh(); toast('Recado apagado.'); } catch (ex) { toast(ex.message); yes.disabled = false; } };
+  };
+  return row;
+}
+async function saveLock(L, data) {
+  const d = await api('/api/admin/locks/' + L.id, { method: 'PUT', body: JSON.stringify(data) });
+  Object.assign(L, d.lock); admRender(); refresh();
+}
+$('#bioEd').addEventListener('input', () => { $('#bioCc').textContent = $('#bioEd').value.length; });
+$('#bioReset').onclick = () => { $('#bioEd').value = BIO_DEFAULT; $('#bioCc').textContent = BIO_DEFAULT.length; };
+$('#bioSave').onclick = async () => {
+  const b = $('#bioSave'); b.disabled = true; $('#bioErr').textContent = '';
+  try { const d = await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ bio: $('#bioEd').value }) }); $('#bioTxt').textContent = d.bio; $('#bioEd').value = d.bio; toast('Frase salva ♥'); }
+  catch (ex) { $('#bioErr').textContent = ex.message; }
+  finally { b.disabled = false; }
+};
 
 /* ---------- entrar ---------- */
 $('#biobtn').onclick = e => { e.stopPropagation(); const on = body.classList.toggle('bioon'); $('#biobtn').setAttribute('aria-expanded', on); };
