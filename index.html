@@ -322,7 +322,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="fld"><label>Cor do cadeado</label><div class="chips" id="chips"></div></div>
     <div class="fld"><label>Formato</label><div class="shapes" id="shapes"><button type="button" data-s="coracao" class="on">Coração</button><button type="button" data-s="classico">Clássico</button></div></div>
     <input class="hp" id="hp" tabindex="-1" aria-hidden="true" placeholder="site">
-    <div class="actions"><span class="err" id="err" role="alert"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn pri" type="submit" id="send">Escolher o lugar</button></div>
+    <div class="actions"><span class="err" id="err" role="alert"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn pri" type="button" id="send">Escolher o lugar</button></div>
   </form>
 </div>
 
@@ -332,7 +332,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <form class="admlogin" id="admLogin" autocomplete="off">
       <p class="lead">Digite sua senha para cuidar dos recados e da sua frase.</p>
       <div class="fld"><label for="admPw">Senha</label><input id="admPw" type="password" inputmode="numeric" autocomplete="current-password" required></div>
-      <div class="actions"><span class="err" id="admErr" role="alert"></span><button class="btn pri" type="submit" id="admGo">Entrar</button></div>
+      <div class="actions"><span class="err" id="admErr" role="alert"></span><button class="btn pri" type="button" id="admGo">Entrar</button></div>
     </form>
     <div class="admpanel" id="admPanel" hidden>
       <div class="tabs" role="tablist"><button type="button" role="tab" class="on" data-t="rec" aria-selected="true">Recados <b id="admN">0</b></button><button type="button" role="tab" data-t="bio" aria-selected="false">Frase</button></div>
@@ -1966,8 +1966,11 @@ modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideTip(); endPlacing(); } });
 let pending = null;
 const ghost = $('#ghostlk'), bridgeEl = $('#bridge');
-form.addEventListener('submit', e => {
-  e.preventDefault(); err.textContent = '';
+form.addEventListener('submit', e => { e.preventDefault(); goPlace(); });
+fn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fm.focus(); } });
+send.addEventListener('click', goPlace);
+function goPlace() {
+  err.textContent = '';
   const name = fn.value.trim(), msg = fm.value.trim();
   if (!name) { err.textContent = 'Escreva seu nome.'; fn.focus(); return; }
   if (msg.length < 2) { err.textContent = 'Escreva uma frase para ela.'; fm.focus(); return; }
@@ -1977,7 +1980,7 @@ form.addEventListener('submit', e => {
   const w = lockSize(); ghost.style.width = w + 'px'; ghost.style.height = w * 1.4 + 'px';
   $('#pbarT').textContent = matchMedia('(hover: hover)').matches ? 'Clique na grade onde você quer trancar' : 'Toque na grade onde você quer trancar';
   body.classList.add('placing');
-});
+}
 function endPlacing() { body.classList.remove('placing'); ghost.classList.remove('on'); pending = null; }
 $('#pcancel').onclick = endPlacing;
 function gridPos(e) {
@@ -2067,12 +2070,15 @@ $('#admClose').onclick = () => adm.classList.remove('on');
 adm.addEventListener('click', e => { if (e.target === adm) adm.classList.remove('on'); });
 addEventListener('keydown', e => { if (e.key === 'Escape') adm.classList.remove('on'); });
 $('#admOut').onclick = admLogout;
-$('#admLogin').addEventListener('submit', async e => {
-  e.preventDefault(); const go = $('#admGo'); go.disabled = true; $('#admErr').textContent = '';
+$('#admLogin').addEventListener('submit', e => { e.preventDefault(); admDoLogin(); });
+$('#admPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); admDoLogin(); } });
+$('#admGo').addEventListener('click', admDoLogin);
+async function admDoLogin() {
+  const go = $('#admGo'); if (go.disabled) return; go.disabled = true; $('#admErr').textContent = '';
   try { const d = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#admPw').value }) }); admTok = d.token; try { sessionStorage.setItem('lm_adm', admTok); } catch (e) {} $('#admPw').value = ''; admView(true); }
   catch (ex) { $('#admErr').textContent = ex.message; }
   finally { go.disabled = false; }
-});
+}
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   $('#tabRec').hidden = b.dataset.t !== 'rec'; $('#tabBio').hidden = b.dataset.t !== 'bio';
